@@ -1,0 +1,77 @@
+3. Advanced Kernel Debugging Tools
+
+These tools are especially important for kernel developers.
+Tool	Purpose
+GDB + QEMU	Kernel source-level debugging
+KGDB	Kernel debugging using GDB
+KDB	Kernel debugger
+Ftrace	Function execution tracing
+KASAN	Detect kernel memory errors
+KCSAN	Detect kernel data races
+KMSAN	Detect uninitialized memory usage
+Kdump	Capture crash dumps
+Crash	Analyze kernel crash dumps
+Lockdep	Detect locking problems
+Perf	Kernel and system performance analysis
+Trace-cmd	Record and analyze kernel trace events
+
+A. KGDB
+
+KGDB is a kernel debugging facility that allows GDB to debug a running kernel.
+
+It helps with:
+
+    Setting breakpoints in kernel functions.
+    Examining kernel variables.
+    Inspecting execution flow.
+    Investigating kernel crashes.
+
+B. Ftrace
+
+Ftrace is a Linux kernel tracing framework.
+
+It helps you understand:
+
+    Which kernel functions are executed.
+    Function execution flow.
+    Function call timing.
+    Kernel scheduling activity.
+
+C. KASAN
+
+KASAN stands for Kernel Address Sanitizer.
+
+It detects:
+
+    Kernel out-of-bounds memory access.
+    Use-after-free.
+    Invalid memory access.
+
+Remember:
+text
+
+User-space ASan = AddressSanitizer
+Kernel-space KASAN = Kernel Address Sanitizer
+
+D. Kdump
+
+Kdump is used to capture a kernel crash dump after a kernel panic.
+
+The resulting dump can be analyzed using the crash utility.
+
+4. Important Kernel Debugging Commands – Quick Reference
+No.	Command	Purpose
+1	dmesg	Display kernel messages
+2	dmesg -w	Monitor kernel messages
+3	lsmod	List loaded modules
+4	modinfo module.ko	Display module information
+5	insmod module.ko	Load module
+6	rmmod module	Remove module
+7	modprobe module	Load module with dependencies
+8	uname -r	Display kernel version
+9	journalctl -k	Display kernel journal messages
+10	cat /proc/modules	Display loaded modules
+11	cat /proc/meminfo	Display memory information
+12	cat /proc/interrupts	Display interrupt information
+13	perf top	Monitor performance events
+14	trace-cmd list -e	List available trace events
